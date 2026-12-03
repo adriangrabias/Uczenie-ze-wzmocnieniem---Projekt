@@ -22,9 +22,12 @@ Wymagany Python 3.10+ z tkinterem (w standardowej instalacji; środowisko nie ma
 Na macOS/Linuksie używaj `python3`.
 
 ```bash
-python3 src/play.py --map easy          # gra: strzałki/WSAD, P – podnieś, C – ładuj, R – reset, 1-3 – mapa
+python3 src/play.py                     # menu wyboru trudności (easy / medium / hard)
+python3 src/play.py --map hard          # od razu wybrana mapa, bez menu
 python3 -m unittest discover -s tests   # testy
 ```
+
+Sterowanie w grze: strzałki/WSAD – ruch, P – podnieś, C – ładuj, R – nowy epizod, M/Esc – menu.
 
 ## Użycie środowiska z agentem
 

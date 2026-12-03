@@ -79,6 +79,61 @@ class DroneGUI:
         self.cell = max(44, min(80, 640 // max(env.width, env.height)))
         self._resize()
 
+    # ------------------------------------------------------------------ #
+    # Menu wyboru trudności
+    # ------------------------------------------------------------------ #
+    MENU_W, CARD_H = 600, 118
+
+    def draw_menu(self, items: list[tuple[str, str, str]], selected: int) -> list[tuple[int, int, int, int]]:
+        """Rysuje menu. `items` = [(nazwa_mapy, tytuł, opis), ...].
+        Zwraca prostokąty kart (do obsługi kliknięć)."""
+        from .maps import MAPS
+
+        c = self.canvas
+        w = self.MENU_W
+        top = 120
+        h = top + len(items) * (self.CARD_H + 14) + 60
+        self.canvas.config(width=w, height=h)
+        self.root.geometry(f"{w}x{h}")
+        c.delete("all")
+        c.create_rectangle(0, 0, w, h, fill=BG, outline="")
+        c.create_text(w / 2, 46, text="Dron transportowy", fill=TEXT, font=("Helvetica", 26, "bold"))
+        c.create_text(w / 2, 82, text="Wybierz poziom trudności", fill=MUTED, font=("Helvetica", 14))
+
+        rects = []
+        accents = ["#3fbf5f", "#e0a43b", "#e0493b", "#8f7be8", "#4fb3d9"]
+        for i, (name, title, desc) in enumerate(items):
+            x0, y0 = 24, top + i * (self.CARD_H + 14)
+            x1, y1 = w - 24, y0 + self.CARD_H
+            sel = i == selected
+            accent = accents[i % len(accents)]
+            c.create_rectangle(x0, y0, x1, y1, fill="#323850" if sel else PANEL,
+                               outline=accent if sel else GRID_LINE, width=3 if sel else 1)
+            c.create_rectangle(x0, y0, x0 + 8, y1, fill=accent, outline="")
+
+            # miniatura mapy
+            gm = MAPS[name]
+            mini = min(10, (self.CARD_H - 24) // max(gm.width, gm.height))
+            mx0 = x1 - 16 - gm.width * mini
+            my0 = y0 + (self.CARD_H - gm.height * mini) / 2
+            colors = {"W": WIND_LINE, "C": CHARGER_ICON, "G": GOAL_ICON, "P": PACKAGE,
+                      "S": DRONE, "#": OBSTACLE}
+            for yy in range(gm.height):
+                for xx in range(gm.width):
+                    col = colors.get(gm.cell(xx, yy), CELL)
+                    c.create_rectangle(mx0 + xx * mini, my0 + yy * mini, mx0 + (xx + 1) * mini,
+                                       my0 + (yy + 1) * mini, fill=col, outline=GRID_LINE)
+
+            c.create_text(x0 + 26, y0 + 26, anchor="w", text=f"{i + 1}. {title}", fill=TEXT,
+                          font=("Helvetica", 17, "bold"))
+            c.create_text(x0 + 26, y0 + 52, anchor="nw", text=desc, fill=MUTED, font=("Helvetica", 12),
+                          width=mx0 - x0 - 64)
+            rects.append((x0, y0, x1, y1))
+
+        c.create_text(w / 2, h - 28, fill=MUTED, font=("Helvetica", 11),
+                      text="↑↓ wybór · Enter / klik – start · 1-3 szybki wybór · Esc – wyjście")
+        return rects
+
     def close(self) -> None:
         if not self.closed:
             self.closed = True
@@ -218,4 +273,4 @@ class DroneGUI:
             mid = (gy0 + gy1) / 2
             c.create_rectangle(self.pad, mid - 34, w - self.pad, mid + 34, fill=BG, outline=colr, width=3)
             c.create_text(w / 2, mid - 8, text=txt, fill=colr, font=("Helvetica", 18, "bold"))
-            c.create_text(w / 2, mid + 16, text="R – nowy epizod", fill=TEXT, font=("Helvetica", 11))
+            c.create_text(w / 2, mid + 16, text="R – nowy epizod · M – menu", fill=TEXT, font=("Helvetica", 11))

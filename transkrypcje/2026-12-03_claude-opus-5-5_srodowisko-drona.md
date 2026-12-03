@@ -223,3 +223,149 @@ Użyłem tkintera, bo jest już w Twoim Pythonie i nic nie trzeba instalować.
 ## Użytkownik
 
 Commit the working tree changes with a sensible message.
+
+> narzędzie `Bash`: Refresh transcript, stage project files and commit
+
+## Claude
+
+Zrobiłem commit `2c7dc1f` „Dodanie środowiska drona z interfejsem graficznym”. Obejmuje środowisko, mapy, okno graficzne, testy, README, `requirements.txt`, `.gitignore` i transkrypcję. Transkrypt wygenerowałem jeszcze raz tuż przed commitem.
+
+Nie dodałem do commita `.DS_Store`. To plik systemowy macOS, był już śledzony w repozytorium, więc dalej widać go jako zmieniony. Jeśli chcesz się go pozbyć z repozytorium, wpisz `.DS_Store` do `.gitignore` i uruchom:
+
+```bash
+git rm --cached .DS_Store raport/.DS_Store
+```
+
+Commit jest tylko lokalnie. Prowadzący będzie oceniał stan repozytorium na GitHubie, więc pamiętaj o `git push`.
+
+## Użytkownik
+
+<bash-input>git rm --cached .DS_Store raport/.DS_Store</bash-input><bash-stdout>rm '.DS_Store'
+rm 'raport/.DS_Store'</bash-stdout><bash-stderr></bash-stderr>
+
+## Claude
+
+Oba pliki `.DS_Store` są usunięte z indeksu gita. Na dysku zostały, a ta zmiana nie jest jeszcze zacommitowana.
+
+Zostały dwa kroki. Najpierw dopisz `.DS_Store` do `.gitignore`, żeby pliki nie wróciły:
+
+```bash
+echo ".DS_Store" >> .gitignore
+```
+
+Potem zrób commit:
+
+```bash
+git add .gitignore && git commit -m "Usunięcie .DS_Store z repozytorium"
+```
+
+Mogę to zrobić za Ciebie, jeśli chcesz.
+
+## Użytkownik
+
+<bash-input>echo ".DS_Store" >> .gitignore</bash-input><bash-stdout>[No output was captured. The command ran in the terminal pane (tab 2); if it should have printed something, use read_terminal with tab_id "2" to check.]</bash-stdout><bash-stderr></bash-stderr>
+
+> narzędzie `Bash`: Check .gitignore and git status
+
+## Claude
+
+`.DS_Store` jest dopisany do `.gitignore`, a oba pliki czekają w gicie na usunięcie. Został już tylko commit:
+
+```bash
+git add .gitignore && git commit -m "Usunięcie .DS_Store z repozytorium"
+```
+
+## Użytkownik
+
+<bash-input>git add .gitignore && git commit -m "Usunięcie .DS_Store z repozytorium"</bash-input><bash-stdout>[main 0b42281] Usunięcie .DS_Store z repozytorium
+ 3 files changed, 1 insertion(+)
+ delete mode 100644 .DS_Store
+ delete mode 100644 raport/.DS_Store</bash-stdout><bash-stderr></bash-stderr>
+
+## Claude
+
+Commit `0b42281` usunął oba pliki `.DS_Store` z repozytorium, a `.gitignore` nie pozwoli im wrócić. Commity są na razie tylko lokalnie, więc żeby prowadzący je zobaczył, wypchnij je na GitHuba:
+
+```bash
+git push
+```
+
+## Użytkownik
+
+jak zmienia sie trudnosc gry?
+
+## Claude
+
+Trudność zmieniasz na dwa sposoby: wybierając mapę albo zmieniając parametry w `EnvConfig`.
+
+**1. Mapa** (`--map` w grze albo `DroneDeliveryEnv("hard")` w kodzie). Kolumny „optymalny wynik” i „kroki” to najlepsza możliwa rozgrywka, policzona w testach przeszukaniem wszystkich stanów.
+
+| Mapa | Rozmiar | B_max | Limit kroków | Ładowanie potrzebne? | Optymalny wynik | Kroki |
+|---|---|---|---|---|---|---|
+| easy | 5×5 | 20 | 50 | nie (brak stacji) | +89 | 9 |
+| medium | 7×7 | 14 | 100 | tak, stacja obok paczki | +83 | 12 |
+| hard | 10×10 | 34 | 200 | tak, stacja z dala od trasy | +61 | 27 |
+
+Na kolejnych mapach rośnie:
+- **przestrzeń stanów** (`N²·(B_max+1)·2`): 1 050 dla easy, 1 470 dla medium, 7 000 dla hard,
+- **długość planowania**: na „hard” trzeba z paczką zrobić objazd do stacji, czyli chwilowo oddalić się od celu,
+- **rzadkość nagrody**: nagroda za sukces jest dalej od startu, więc agent losowy prawie nigdy jej nie trafia.
+
+**2. Parametry w `EnvConfig`** (działają na każdej mapie):
+
+```python
+EnvConfig(
+    b_max=20,        # mniej baterii = mniejszy margines błędu (nadpisuje wartość z mapy)
+    max_steps=60,    # krótszy limit = mniej czasu na eksplorację
+    mu_wind=3,       # droższy wiatr = większa kara za skróty przez wiatr
+    mu_load=2,       # o ile droższy jest lot z ładunkiem
+    c_inv=5,         # kara za akcję, która nic nie zmienia
+    r_fail=-100, r_timeout=-50, r_success=100,
+)
+```
+
+Dwie uwagi:
+- Zbyt małe `b_max` może sprawić, że mapy nie da się przejść. Sprawdzisz to funkcją `best_return()` z [tests/test_env.py](tests/test_env.py).
+- Zmiana `b_max` zmienia też liczbę stanów, a więc rozmiar tablicy Q.
+
+**3. Własna mapa.** Przekazujesz listę wierszy:
+
+```python
+from drone_env import parse_map
+m = parse_map([
+    "S . W . P",
+    "W W W . .",
+    "C . . . G",
+], b_max=15, max_steps=80, name="moja")
+env = DroneDeliveryEnv(m)
+```
+
+Znaki: `S` start, `.` zwykłe pole, `W` wiatr, `C` stacja ładowania, `P` paczka, `G` cel, `#` przeszkoda. Żeby mapa była dostępna w grze pod klawiszem 4, dopisz ją do słownika `MAPS` w [maps.py](src/drone_env/maps.py).
+
+Z takich wariantów zbudujesz eksperymenty, np. porównanie agenta na trzech mapach albo wpływ `mu_wind` czy `b_max` na skuteczność.
+
+## Użytkownik
+
+dodaj menu z wyborem trudnosci, zapisz tranksrypcje, zacomituj i zpushuj
+
+> narzędzie `Read`: /Users/adi/Documents/studia/s5/Uczenie ze wzmocnieniem - projekt/src/drone_env/gui.py
+
+> narzędzie `Edit`: /Users/adi/Documents/studia/s5/Uczenie ze wzmocnieniem - projekt/src/drone_env/gui.py
+
+> narzędzie `Bash`: Add menu hint to end-of-episode banner
+
+> narzędzie `Write`: /Users/adi/Documents/studia/s5/Uczenie ze wzmocnieniem - projekt/src/play.py
+
+> narzędzie `Bash`: Test menu flow and render screenshot
+
+> narzędzie `Bash`: Fix import path and rerun menu test
+
+## Claude
+
+Menu działa: przejścia między menu a grą sprawdzone, testy przechodzą. Oglądam zrzut ekranu menu.
+
+> narzędzie `Read`: /private/tmp/claude-501/s/813432557458/scratchpad/menu.png
+
+> narzędzie `Bash`: Fix text overlap and update README
+
+> narzędzie `Bash`: Recheck menu, regenerate transcript, check git state
