@@ -1,0 +1,2 @@
+# Środowisko nie wymaga bibliotek zewnętrznych (Python >= 3.10).
+# Tu dopisz zależności agenta (np. numpy, matplotlib).
