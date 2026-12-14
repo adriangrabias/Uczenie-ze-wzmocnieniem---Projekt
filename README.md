@@ -11,7 +11,11 @@ src/drone_env/env.py    – środowisko DroneDeliveryEnv (API w stylu Gymnasium)
 src/drone_env/maps.py   – mapy easy / medium / hard i parser map tekstowych
 src/drone_env/gui.py    – okno graficzne (tkinter)
 src/play.py             – ręczna gra w oknie graficznym
+src/agent_bazowy.py     – agenci bazowi: losowy i heurystyczny (2 warianty)
+src/evaluate_baselines.py – ewaluacja agentów bazowych, zapis do results/
 tests/test_env.py       – testy środowiska i wykonalności map
+tests/test_baselines.py – testy agentów bazowych
+results/                – wyniki eksperymentów (CSV)
 raport/                 – sprawozdanie (LaTeX)
 transkrypcje/           – transkrypty rozmów z AI
 ```
@@ -27,7 +31,6 @@ python3 src/play.py --map hard          # od razu wybrana mapa, bez menu
 python3 -m unittest discover -s tests   # testy
 ```
 
-Sterowanie w grze: strzałki/WSAD – ruch, P – podnieś, C – ładuj, R – nowy epizod, M/Esc – menu.
 
 ## Użycie środowiska z agentem
 
