@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1794694473.42731 "/Users/adi/Documents/studia/s5/Uczenie ze wzmocnieniem - projekt/raport/szablon_raportu.tex" "szablon_raportu.pdf" "szablon_raportu" 1794694474.16457 0
-  "/Users/adi/Documents/studia/s5/Uczenie ze wzmocnieniem - projekt/raport/szablon_raportu.tex" 1794694473.2122 14186 fb8d8eea3594549a5e758ce8364ccef8 ""
+["pdflatex"] 1797614927.30016 "/Users/adi/Documents/studia/s5/Uczenie ze wzmocnieniem - projekt/raport/szablon_raportu.tex" "szablon_raportu.pdf" "szablon_raportu" 1797614928.21089 0
+  "/Users/adi/Documents/studia/s5/Uczenie ze wzmocnieniem - projekt/raport/szablon_raportu.tex" 1797614927.08228 29090 4e768331459cacba46b786bc6f311a5a ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1202520719 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -46,6 +46,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb" 1255129361 122174 a7a08406857c9530a0320a2517f60370 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri12.pfb" 1255129361 109265 32320cb6133d4d76bf83e27b5eb4009b ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb" 1254269338 27863 09ce3735688ffde955e72da27c95b61a ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy6.pfb" 1254269338 28109 6d61305ed3d0eb794ebe36f15cf44aa0 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.pfb" 1254269338 27802 5c876bb2c4040caaf035d60bd74a86bd ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt12.pfb" 1255129361 110323 92daea7ca7b4120bd2b54b047c93be27 ""
   "/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1461363279 71627 94eb9990bed73c364d7f53f960cc8c5b ""
@@ -196,10 +197,10 @@
   "article_style.tex" 1790553002 1279 8cdf3f21f67cc146ecea3bca9a60d72f ""
   "colors.tex" 1790552812 414 b6de42a4da67718be1def1d4c9065ce2 ""
   "listings.tex" 1789250960 532 6094d26fa03ddc7b83c0b5113bfa06da ""
-  "szablon_raportu.aux" 1794694474.08664 3274 1806e596cb0c96d1891e78478957af01 "pdflatex"
-  "szablon_raportu.out" 1794694474.08774 3422 7447605da734ea4a00c4c29c38622012 "pdflatex"
-  "szablon_raportu.tex" 1794694473.2122 14186 fb8d8eea3594549a5e758ce8364ccef8 ""
-  "szablon_raportu.toc" 1794694474.08793 1881 5069b10b233c34cb93ec6b0a52a3ac43 "pdflatex"
+  "szablon_raportu.aux" 1797614928.09137 3950 59f3837e6fe41440ef8919bc96d18abf "pdflatex"
+  "szablon_raportu.out" 1797614928.09217 3422 7447605da734ea4a00c4c29c38622012 "pdflatex"
+  "szablon_raportu.tex" 1797614927.08228 29090 4e768331459cacba46b786bc6f311a5a ""
+  "szablon_raportu.toc" 1797614928.09237 1886 9c2c99ae02852a37bb6285287273e179 "pdflatex"
   (generated)
   "szablon_raportu.aux"
   "szablon_raportu.log"

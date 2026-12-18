@@ -2,3 +2,13 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+*.pkl
+.idea
+.venv
+*.out
+*.log
+*.toc
+*.synctex.gz
+*.aux
+*.fls
+*.fdb_latexm

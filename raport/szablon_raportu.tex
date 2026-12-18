@@ -17,51 +17,48 @@
 \toprule
 Element & Informacja \\
 \midrule
-Imię i nazwisko & Adrian Grabias \\
+Imię i~nazwisko & Adrian Grabias \\
 Numer albumu & 179497 \\
-Kierunek/specjalność & Informatyka - Sztuczna Inteligencja \\
-Tytuł projektu & Nawigacja drona w siatce 2D \\
+Kierunek/specjalność & Informatyka -- Sztuczna Inteligencja \\
+Tytuł projektu & Nawigacja drona w~siatce 2D \\
 Link do repozytorium & \url{https://github.com/adriangrabias/Uczenie-ze-wzmocnieniem---Projekt} \\
 Data oddania & TODO: \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\section{Temat i cel projektu}
+\section{Temat i~cel projektu}
 
 \subsection{Opis problemu}
-Problem polega na optymalnej nawigacji autonomicznego drona transportowego w dwuwymiarowej przestrzeni dyskretnej. Zadaniem drona jest odebranie ładunku z punktu odbioru i bezpieczne dostarczenie go do wyznaczonego punktu docelowego.
-Środowisko jest niejednorodne - występują w nim strefy silnego wiatru, w których przemieszczanie się jest bardziej kosztowne, oraz stacje ładowania pozwalające na uzupełnienie poziomu baterii. Kluczową trudnością problemu jest zarządzanie ograniczonymi zasobami energii. Po podniesieniu ładunku 
-masa drona rośnie, co sprawia, że zaczyna on zużywać dwukrotnie więcej energii.
+Problem polega na optymalnej nawigacji autonomicznego drona transportowego w~dwuwymiarowej przestrzeni dyskretnej. Zadaniem drona jest odebranie ładunku z~punktu odbioru i~bezpieczne dostarczenie go do wyznaczonego punktu docelowego.
+Środowisko jest niejednorodne -- występują w~nim strefy silnego wiatru, w~których przemieszczanie się jest bardziej kosztowne, oraz stacje ładowania pozwalające na uzupełnienie poziomu baterii. Kluczową trudnością problemu jest zarządzanie ograniczonymi zasobami energii. Po podniesieniu ładunku masa drona rośnie, co sprawia, że zaczyna on zużywać dwukrotnie więcej energii.
 
 
 \subsection{Cel agenta}
 
-Głównym celem agenta jest pomyślne dostarczenie ładunku do punktu docelowego bez doprowadzenia do całkowitego rozładowania baterii w trakcie lotu. Działanie agenta uznaje się za poprawne i skuteczne, gdy potrafi on znaleźć optymalną ścieżkę i harmonogram działań, zminimalizować zużycie energii (np. poprzez unikanie stref silnego wiatru) oraz efektywnie korzystać ze stacji ładowania, aby zapewnić sobie wystarczający poziom energii na całej trasie.
+Głównym celem agenta jest pomyślne dostarczenie ładunku do punktu docelowego bez doprowadzenia do całkowitego rozładowania baterii w~trakcie lotu. Działanie agenta uznaje się za poprawne i~skuteczne, gdy potrafi on znaleźć optymalną ścieżkę i~harmonogram działań, zminimalizować zużycie energii (np. poprzez unikanie stref silnego wiatru) oraz efektywnie korzystać ze stacji ładowania, aby zapewnić sobie wystarczający poziom energii na całej trasie.
 
 \subsection{Uzasadnienie zastosowania uczenia się ze wzmocnieniem}
-Problem ten dobrze wpisuje się w paradygmat uczenia się ze wzmocnieniem (RL), co można uzasadnić w następujący sposób:
+Problem ten dobrze wpisuje się w~paradygmat uczenia się ze wzmocnieniem (RL), co można uzasadnić w~następujący sposób:
 
 \begin{itemize}
-    \item Dron w każdym kroku musi podejmować decyzje, które mają wpływ na jego przyszły stan i możliwość osiągnięcia celu. W związku z tym, uczenie się ze wzmocnieniem jest odpowiednie do modelowania tego typu problemów decyzyjnych,
-    \item Ruch agenta bezpośrednio zmienia jego położenie, a każdy ruch
-    zmniejsza poziom baterii, co wpływa na jego zdolność do dalszego poruszania się. W związku z tym, decyzje agenta mają konsekwencje w dłuższej perspektywie czasowej,
-    \item Skupienie się wyłącznie na natychmiastowej nagrodzie (np. jak najszybszym dotarciu do paczki lub zminimalizowaniu kosztu pojedynczego kroku) może prowadzić do porażki. Agent musi potrafić "poświęcić" krótkoterminową optymalność ścieżki (np. oddalając się od celu, by dotrzeć do stacji ładowania), aby zapewnić sobie wystarczający zapas energii na ukończenie całej misji ze zwiększonym obciążeniem,
-    \item Kombinacja wielu zmiennych stanu (pozycja, poziom baterii,
-    posiadanie ładunku) oraz ograniczeń (ograniczony poziom energii, konieczność ładowania) sprawia, że problem jest złożony i wymaga adaptacyjnego podejścia do nauki optymalnej strategii.
+    \item Dron w~każdym kroku musi podejmować decyzje, które mają wpływ na jego przyszły stan i~możliwość osiągnięcia celu. W~związku z~tym uczenie się ze wzmocnieniem jest odpowiednie do modelowania tego typu problemów decyzyjnych,
+    \item Ruch agenta bezpośrednio zmienia jego położenie, a~każdy ruch zmniejsza poziom baterii, co wpływa na jego zdolność do dalszego poruszania się. W~związku z~tym decyzje agenta mają konsekwencje w~dłuższej perspektywie czasowej,
+    \item Skupienie się wyłącznie na natychmiastowej nagrodzie (np. jak najszybszym dotarciu do paczki lub zminimalizowaniu kosztu pojedynczego kroku) może prowadzić do porażki. Agent musi potrafić ,,poświęcić'' krótkoterminową optymalność ścieżki (np. oddalając się od celu, by dotrzeć do stacji ładowania), aby zapewnić sobie wystarczający zapas energii na ukończenie całej misji ze zwiększonym obciążeniem,
+    \item Kombinacja wielu zmiennych stanu (pozycja, poziom baterii, posiadanie ładunku) oraz ograniczeń (ograniczony poziom energii, konieczność ładowania) sprawia, że problem jest złożony i~wymaga adaptacyjnego podejścia do nauki optymalnej strategii.
 \end{itemize}
 
 \section{Formalizacja problemu RL/MDP}
 
-\subsection{Agent i środowisko}
-Agentem jest autonomiczny dron transportowy kontrolowany przez uczący się algorytm. Agent posiada swój wewnętrzny stan składający się z aktualnych współrzędnych, poziomu naładowania baterii oraz informacji o tym, czy aktualnie posiada ładunek.
+\subsection{Agent i~środowisko}
+Agentem jest autonomiczny dron transportowy kontrolowany przez uczący się algorytm. Agent posiada swój wewnętrzny stan składający się z~aktualnych współrzędnych, poziomu naładowania baterii oraz informacji o~tym, czy aktualnie posiada ładunek.
 
-Środowisko jest reprezentowane jako dyskretna siatka $N \times N$. W jej skład wchodzą pola zwykłe, strefy wiatru, stacje ładowania, pole z paczką oraz pole docelowe. Środowisko jest w pełni obserwowalne dla agenta.
+Środowisko jest reprezentowane jako dyskretna siatka $N \times N$. W~jej skład wchodzą pola zwykłe, strefy wiatru, stacje ładowania, pole z~paczką oraz pole docelowe. Środowisko jest w~pełni obserwowalne dla agenta.
 
 
 \subsection{Stan lub obserwacja}
 
-W projekcie zakładamy pełną obserwowalność środowiska, co oznacza, że agent ma dostęp do pełnej informacji o aktualnym stanie środowiska w każdym kroku. 
+W~projekcie zakładamy pełną obserwowalność środowiska, co oznacza, że agent ma dostęp do pełnej informacji o~aktualnym stanie środowiska w~każdym kroku. 
 
 \begin{center}
 \begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
@@ -70,37 +67,38 @@ Składowa stanu/obserwacji & Znaczenie \\
 \midrule
 Pozycja drona $(x, y)$ & Współrzędne określające położenie drona na siatce, $x, y \in \{0, \dots, N-1\}$ \\
 Poziom baterii $B$ & Dyskretny poziom naładowania, $B \in \{0, 1, \dots, B_{\max}\}$ \\
-Status ładunku $L$ & Informacja binarna 0 - ładunek niepodniesiony, 1 - ładunek podniesiony \\
+Status ładunku $L$ & Informacja binarna: 0 -- ładunek niepodniesiony, 1 -- ładunek podniesiony \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 Dostarczenie ładunku kończy epizod, dlatego nie jest ono osobną wartością statusu ładunku. Stan początkowy to $(x_0, y_0, B_{\max}, 0)$, gdzie $(x_0, y_0)$ jest ustalonym polem startowym drona. Rozmiar przestrzeni stanów wynosi $N^2 \cdot (B_{\max}+1) \cdot 2$.
- \subsection{Akcje}
 
-Zbiór akcji dostępnych dla agenta ma charakter dyskretny i pozwala na sterowanie ruchem oraz interakcję z obiektami w środowisku.
+\subsection{Akcje}
+
+Zbiór akcji dostępnych dla agenta ma charakter dyskretny i~pozwala na sterowanie ruchem oraz interakcję z~obiektami w~środowisku.
 
 \begin{center}
 \begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
 \toprule
 Akcja & Opis \\
 \midrule
-Ruch (góra, dół, lewo, prawo) & Przemieszczenie drona o jedno pole w odpowiednim kierunku \\
-Podniesienie ładunku & Podniesienie ładunku z aktualnego pola, skuteczne tylko na polu z paczką, gdy $L=0$ \\
+Ruch (góra, dół, lewo, prawo) & Przemieszczenie drona o~jedno pole w~odpowiednim kierunku \\
+Podniesienie ładunku & Podniesienie ładunku z~aktualnego pola, skuteczne tylko na polu z~paczką, gdy $L=0$ \\
 Ładowanie baterii & Ustawienie $B = B_{\text{max}}$, skuteczne tylko na polu stacji ładowania \\
 \bottomrule
 \end{tabular}
 \end{center}
-Dostarczenie ładunku nie jest osobną akcją - następuje automatycznie, gdy dron z ładunkiem ($L=1$) wejdzie na pole docelowe. Akcja nieskuteczna (ruch poza granice siatki, podniesienie ładunku poza polem paczki lub przy $L=1$, ładowanie poza stacją) nie zmienia stanu drona i nie zużywa baterii, ale jest karana (patrz funkcja nagrody) i liczy się do limitu kroków.
+Dostarczenie ładunku nie jest osobną akcją -- następuje automatycznie, gdy dron z~ładunkiem ($L=1$) wejdzie na pole docelowe. Akcja nieskuteczna (ruch poza granice siatki, podniesienie ładunku poza polem paczki lub przy $L=1$, ładowanie poza stacją) nie zmienia stanu drona i~nie zużywa baterii, ale jest karana (patrz funkcja nagrody) i~liczy się do limitu kroków.
 \subsection{Funkcja nagrody}
 
-Koszt energetyczny ruchu o jedno pole wynosi
+Koszt energetyczny ruchu o~jedno pole wynosi
 \begin{equation}
  e = c_{\text{base}} \cdot \mu_{\text{wiatr}} \cdot \mu_{\text{load}},
 \end{equation}
-gdzie $\mu_{\text{wiatr}}$ to współczynnik trudności pola, na które wchodzi dron ($\mu_{\text{wiatr}} = 1$ dla pól bez wiatru, $\mu_{\text{wiatr}} > 1$ w strefach wiatru), a $\mu_{\text{load}}$ to współczynnik obciążenia ($\mu_{\text{load}} = 1$ dla $L = 0$, $\mu_{\text{load}} = 2$ dla $L = 1$). Parametry dobieramy tak, aby $e$ było liczbą całkowitą. Po ruchu bateria wynosi $B' = B - e$. Podniesienie ładunku nie zużywa baterii, a ładowanie ustawia $B' = B_{\max}$.
+gdzie $\mu_{\text{wiatr}}$ to współczynnik trudności pola, na które wchodzi dron ($\mu_{\text{wiatr}} = 1$ dla pól bez wiatru, $\mu_{\text{wiatr}} > 1$ w~strefach wiatru), a~$\mu_{\text{load}}$ to współczynnik obciążenia ($\mu_{\text{load}} = 1$ dla $L = 0$, $\mu_{\text{load}} = 2$ dla $L = 1$). Parametry dobieramy tak, aby $e$ było liczbą całkowitą. Po ruchu bateria wynosi $B' = B - e$. Podniesienie ładunku nie zużywa baterii, a~ładowanie ustawia $B' = B_{\max}$.
 
-Funkcja nagrody została zaprojektowana w taki sposób, aby zachęcać agenta do osiągnięcia celu, jednocześnie minimalizując ryzyko wyczerpania baterii i promując efektywne zarządzanie energią.
+Funkcja nagrody została zaprojektowana w~taki sposób, aby zachęcać agenta do osiągnięcia celu, jednocześnie minimalizując ryzyko wyczerpania baterii i~promując efektywne zarządzanie energią.
 
 \begin{equation}
  r_t =
@@ -114,92 +112,289 @@ Funkcja nagrody została zaprojektowana w taki sposób, aby zachęcać agenta do
  \end{cases}
 \end{equation}
 
-Nagrody końcowe zastępują nagrodę za krok. Jeśli w jednym kroku dron wchodzi na pole docelowe z ładunkiem i $B' \ge 0$, dostarczenie ma pierwszeństwo przed awarią (nagroda $R_{\text{success}}$). W pozostałych przypadkach $B' \le 0$ oznacza awarię. Przyjmujemy $R_{\text{success}} > 0$, $R_{\text{fail}} < 0$, $R_{\text{timeout}} \le 0$ oraz $c_{\text{base}}, c_{\text{idle}}, c_{\text{inv}} > 0$.
+Nagrody końcowe zastępują nagrodę za krok. Jeśli w~jednym kroku dron wchodzi na pole docelowe z~ładunkiem i~$B' \ge 0$, dostarczenie ma pierwszeństwo przed awarią (nagroda $R_{\text{success}}$). W~pozostałych przypadkach $B' \le 0$ oznacza awarię. Przyjmujemy $R_{\text{success}} > 0$, $R_{\text{fail}} < 0$, $R_{\text{timeout}} \le 0$ oraz $c_{\text{base}}, c_{\text{idle}}, c_{\text{inv}} > 0$.
 \begin{itemize}
     \item Agent otrzymuje nagrodę dodatnią za pomyślne dostarczenie ładunku do celu,
-    \item Agent otrzymuje karę za wyczerpanie baterii przed ukończeniem misji oraz za przekroczenie maksymalnej liczby kroków w epizodzie,
-    \item Ograniczenie twarde: wyczerpanie baterii w trakcie lotu skutkuje natychmiastową porażką i zakończeniem epizodu,
-    \item Ograniczenie miękkie: każdy ruch jest karany proporcjonalnie do kosztu energetycznego, co zachęca do wyboru krótkich i energooszczędnych tras oraz zniechęca do bezcelowego poruszania się po siatce,
-    \item Ponieważ koszt ruchu z ładunkiem jest dwukrotnie wyższy, agent jest zniechęcany do przechodzenia przez strefy wiatru z ładunkiem. Ładowanie nie jest nagradzane samo w sobie - agent uczy się z niego korzystać, ponieważ pozwala ono uniknąć kary $R_{\text{fail}}$ i dotrzeć do celu.
+    \item Agent otrzymuje karę za wyczerpanie baterii przed ukończeniem misji oraz za przekroczenie maksymalnej liczby kroków w~epizodzie,
+    \item Ograniczenie twarde: wyczerpanie baterii w~trakcie lotu skutkuje natychmiastową porażką i~zakończeniem epizodu,
+    \item Ograniczenie miękkie: każdy ruch jest karany proporcjonalnie do kosztu energetycznego, co zachęca do wyboru krótkich i~energooszczędnych tras oraz zniechęca do bezcelowego poruszania się po siatce,
+    \item Ponieważ koszt ruchu z~ładunkiem jest dwukrotnie wyższy, agent jest zniechęcany do przechodzenia przez strefy wiatru z~ładunkiem. Ładowanie nie jest nagradzane samo w~sobie -- agent uczy się z~niego korzystać, ponieważ pozwala ono uniknąć kary $R_{\text{fail}}$ i~dotrzeć do celu.
 \end{itemize}
 
 \subsection{Warunki zakończenia epizodu}
 
-Epizod kończy się w następujących przypadkach:
+Epizod kończy się w~następujących przypadkach:
 \begin{itemize}
     \item Dron dostarczył ładunek do celu (sukces),
     \item Bateria drona spadła do zera (porażka),
-    \item Przekroczono maksymalną liczbę kroków w epizodzie (porażka).
+    \item Przekroczono maksymalną liczbę kroków w~epizodzie (porażka).
 \end{itemize}
     
-\subsection{Założenia i ograniczenia środowiska}
+\subsection{Założenia i~ograniczenia środowiska}
 
-W celu uproszczenia problemu przyjęto następujące założenia i ograniczenia:
+W~celu uproszczenia problemu przyjęto następujące założenia i~ograniczenia:
 \begin{itemize}
-    \item Środowisko jest w pełni obserwowalne dla agenta,
-    \item Środowisko jest statyczne, nie zmienia się w czasie,
-    \item Dron porusza się w dyskretnej siatce 2D, a jego ruch jest ograniczony do czterech kierunków (góra, dół, lewo, prawo),
+    \item Środowisko jest w~pełni obserwowalne dla agenta,
+    \item Środowisko jest statyczne, nie zmienia się w~czasie,
+    \item Dron porusza się w~dyskretnej siatce 2D, a~jego ruch jest ograniczony do czterech kierunków (góra, dół, lewo, prawo),
     \item Dron nie może poruszać się poza granice siatki,
-\item Akcja ładowania na stacji w pełni regeneruje baterię (do $B_{\max}$) w jednym kroku.
-
+    \item Akcja ładowania na stacji w~pełni regeneruje baterię (do $B_{\max}$) w~jednym kroku.
 \end{itemize}
 %%%%
 \section{Implementacja}
 
 \subsection{Struktura repozytorium}
-
-Należy krótko opisać strukturę repozytorium i najważniejsze pliki projektu.
-
 \begin{verbatim}
 repozytorium/
 |-- src/
-|-- experiments/
-|-- report/
+|-- raport/
 |-- results/
-`-- README.md
+|-- tests/
+|-- transkrypcje/
+-- README.md
+-- requirements.txt
 \end{verbatim}
-
+W~folderze \texttt{src} znajdują się pliki źródłowe: w~podfolderze \texttt{drone\_env} znajduje się implementacja środowiska, a~w~plikach \texttt{agent\_bazowy.py} i~\texttt{agent\_rl.py} znajdują się implementacje agenta bazowego i~agenta uczącego się. 
+W~folderze \texttt{raport} znajduje się raport projektu.
+W~folderze \texttt{results} znajdują się wyniki eksperymentów, w~tym wykresy i~tabele.
+W~folderze \texttt{tests} znajdują się testy jednostkowe środowiska i~agentów.
+W~folderze \texttt{transkrypcje} znajdują się transkrypcje rozmów z~modelami AI.
+\newpage
 \subsection{Środowisko}
+Środowisko zostało zaimplementowane w~języku Python, a~interfejs graficzny z~użyciem biblioteki tkinter.
 
-Należy opisać sposób implementacji środowiska, w szczególności funkcje inicjalizacji epizodu oraz wykonania kroku środowiska.
+\begin{itemize}
+    \item \texttt{env.py} -- implementacja środowiska, w~tym definicja stanu, akcji, funkcji nagrody i~warunków zakończenia epizodu,
+    \item \texttt{maps.py} -- definicje map środowiska, w~tym rozmieszczenie stref wiatru, stacji ładowania, pola z~paczką i~pola docelowego,
+    \item \texttt{gui.py} -- implementacja interfejsu graficznego środowiska, umożliwiającego wizualizację stanu środowiska i~działania agenta.
+\end{itemize}
+Interfejs środowiska jest wzorowany na bibliotece Gymnasium, dzięki czemu wszyscy agenci korzystają z~niego w~identyczny sposób.
+Flaga \texttt{terminated} oznacza zakończenie epizodu sukcesem lub awarią, natomiast flaga \texttt{truncated} oznacza przekroczenie limitu kroków.\newline
+Parametry środowiska są zdefiniowane w~klasie \texttt{EnvConfig}. Domyślne wartości parametrów środowiska zostały przedstawione w~tabeli~\ref{tab:env-params}.
+\begin{table}[h]
+\centering
+\caption{Domyślne wartości parametrów środowiska}
+\label{tab:env-params}
+\begin{tabular}{lrp{0.55\textwidth}}
+\toprule
+Parametr & Wartość & Znaczenie \\
+\midrule
+$c_{\text{base}}$ & 1 & bazowy koszt ruchu o~jedno pole \\
+$\mu_{\text{wiatr}}$ & 2 & mnożnik kosztu wejścia na pole z~wiatrem \\
+$\mu_{\text{load}}$ & 2 & mnożnik kosztu ruchu z~ładunkiem \\
+$R_{\text{success}}$ & 100 & nagroda za dostarczenie ładunku \\
+$R_{\text{fail}}$ & $-100$ & kara za wyczerpanie baterii \\
+$R_{\text{timeout}}$ & $-50$ & kara za przekroczenie limitu kroków \\
+$c_{\text{idle}}$ & 1 & kara za skuteczne podniesienie ładunku lub ładowanie \\
+$c_{\text{inv}}$ & 5 & kara za akcję nieskuteczną \\
+\bottomrule
+\end{tabular}
+\end{table}
+\newline
+Mapy są zapisane tekstowo, jeden znak na pole: \texttt{S} -- start, \texttt{.} -- pole zwykłe, \texttt{W} -- strefa wiatru, \texttt{C} -- stacja ładowania, \texttt{P} -- paczka, \texttt{G} -- cel. Parser sprawdza poprawność mapy i~zamienia ją na niezmienny obiekt \texttt{GridMap} z~pozycjami poszczególnych elementów. Każda mapa ma przypisane własne $B_{\max}$ i~limit kroków $T_{\max}$. Przygotowano trzy mapy o~rosnącej trudności (tabela~\ref{tab:maps}).
+\begin{table}[h]
+\centering
+\caption{Mapy wykorzystane w~projekcie}
+\label{tab:maps}
+\begin{tabular}{lcccrp{0.38\textwidth}}
+\toprule
+Mapa & Rozmiar & $B_{\max}$ & $T_{\max}$ & $|S|$ & Charakterystyka \\
+\midrule
+easy   & $5\times5$   & 20 & 50  & 1050 & brak wiatru i~stacji, bateria wystarcza na całą trasę \\
+medium & $7\times7$   & 14 & 100 & 1470 & pas wiatru między paczką a~celem, konieczne ładowanie na stacji obok paczki \\
+hard   & $10\times10$ & 34 & 200 & 7000 & rozległe strefy wiatru, stacja poza najkrótszą trasą -- konieczny objazd z~ładunkiem \\
+\bottomrule
+\end{tabular}
+\end{table}
+\newline
+Metoda \texttt{reset()} ustawia drona w~stanie początkowym $(x_0, y_0, B_{\max}, 0)$, tj. na polu startowym, z~pełną baterią i~bez ładunku, oraz zeruje licznik kroków. Zwraca parę \texttt{(obs, info)}, gdzie \texttt{obs} $= (x, y, B, L)$. Ponieważ mapa jest statyczna, 
+a~środowisko deterministyczne, 
+każdy epizod rozpoczyna się od tego samego stanu. 
+Wywołanie \texttt{step()} przed \texttt{reset()} lub po zakończeniu epizodu zgłasza wyjątek.
+
+Metoda \texttt{step(action)} realizuje funkcję przejścia i~funkcję nagrody 
+w~następującej kolejności:
+\begin{enumerate}
+    \item Ruch -- jeśli pole docelowe leży poza siatką, 
+    akcja jest nieskuteczna: stan się nie zmienia, 
+    nagroda wynosi $-c_{\text{inv}}$. W~przeciwnym
+     razie obliczany jest koszt $e$ 
+     (ze współczynnikiem wiatru pola,
+      na które wchodzi dron), dron się przesuwa, 
+      a~bateria maleje do $B' = B - e$. Następnie sprawdzane jest kolejno: czy dron z~ładunkiem wszedł na cel przy $B' \ge 0$ (sukces, $R_{\text{success}}$), czy $B' \le 0$ (awaria, $R_{\text{fail}}$); w~pozostałych przypadkach nagroda wynosi $-e$. Kolejność sprawdzania realizuje pierwszeństwo dostarczenia przed awarią.
+    \item Podniesienie ładunku -- skuteczne tylko na polu paczki przy $L = 0$ (ustawia $L = 1$, nagroda $-c_{\text{idle}}$), w~przeciwnym razie nieskuteczne ($-c_{\text{inv}}$).
+    \item Ładowanie -- skuteczne na polu stacji, także przy pełnej baterii (ustawia $B = B_{\max}$, nagroda $-c_{\text{idle}}$), w~przeciwnym razie nieskuteczne ($-c_{\text{inv}}$).
+    \item Limit kroków -- jeśli epizod nie zakończył się wcześniej, a~liczba kroków osiągnęła $T_{\max}$, nagroda za krok jest zastępowana przez $R_{\text{timeout}}$.
+\end{enumerate}
+Metoda zwraca krotkę \texttt{(obs, reward, terminated, truncated, info)}. Słownik \texttt{info} zawiera numer kroku, informację 
+ o~skuteczności akcji, zużytą energię oraz wynik epizodu (\texttt{success}, \texttt{battery\_depleted}, \texttt{timeout}).
 
 \subsection{Agent bazowy}
+Agenci bazowi służą jako punkt odniesienia dla agenta uczącego się. 
+Mają z~nim wspólny interfejs i~są uruchamiani oraz oceniani tym samym kodem. 
+Zaimplementowano dwa rodzaje agentów bazowych: losowego oraz heurystycznego w~dwóch wariantach.
 
-Należy opisać agenta losowego, heurystycznego albo inny baseline wykorzystany do porównania z agentem uczącym się.
+Agent losowy w~każdym kroku wybiera akcję losowo spośród
+ wszystkich sześciu akcji. Wylosowana akcja jest wykonywana nawet wtedy,
+  gdy jest nieskuteczna (np. ruch poza siatkę lub ładowanie poza stacją)
+   -- agent otrzymuje wówczas karę $-c_{\text{inv}}$,
+    a~krok wlicza się do limitu. Dostępny jest też wariant losujący tylko spośród akcji skutecznych w~danym stanie, który nie marnuje kroków na akcje nieskuteczne i~nie jest za nie karany.
 
+Agent heurystyczny realizuje zachłanną strategię i~zna pełną mapę środowiska. Przed rozpoczęciem epizodu oblicza
+ algorytmem Dijkstry najmniejszy koszt dotarcia z~każdego pola do
+  paczki, do celu i~do każdej stacji ładowania. W~każdym kroku stosuje
+   następujące reguły, w~podanej kolejności:
+\begin{enumerate}
+    \item jeśli dron stoi na polu paczki i~nie ma ładunku -- podnosi ładunek,
+    \item jeśli dron stoi na stacji i~bateria nie jest pełna -- ładuje baterię,
+    \item jeśli według obliczeń energia wystarczy na dotarcie do bieżącego celu (paczki przy $L=0$ lub pola docelowego przy $L=1$), a~przy $L=0$ także na dalszy lot z~ładunkiem do celu lub do stacji -- wykonuje krok najtańszą trasą do bieżącego celu,
+    \item w~przeciwnym razie leci do stacji, do której zdąży dolecieć i~z~której po naładowaniu do $B_{\max}$ bieżący cel będzie osiągalny; spośród takich stacji wybiera tę o~najmniejszym łącznym koszcie trasy,
+    \item jeśli żadna stacja nie spełnia tych warunków -- leci bezpośrednio do celu.
+\end{enumerate}
+Agent heurystyczny występuje w~wariancie ignorującym strefy wiatru (traktuje je jak zwykłe pola) oraz w~wariancie uwzględniającym ich koszt energetyczny.
+ Oba warianty są deterministyczne, dlatego do ich oceny wystarcza
+  jeden epizod na mapę.
+
+Agent heurystyczny jest zachłanny: planuje tylko najbliższy etap 
+zadania, korzysta z~jednej stacji naraz, nie optymalizuje zwrotu, 
+a~jedynie dąży do wykonania zadania bez wyczerpania baterii. 
+Ładuje też baterię zawsze, gdy stoi na stacji z~niepełną baterią.
+ Przy remisie kosztów wybiera pierwszą akcję w~ustalonej kolejności 
+ (góra, dół, lewo, prawo). Wariant ignorujący wiatr zaniża 
+ koszt tras przez strefy wiatru, dlatego może wybrać trasę, na której 
+ zabraknie mu energii. Agent uczący się nie zna mapy kosztów ani reguł 
+ zapisanych na sztywno -- musi nauczyć się strategii
+  wyłącznie na podstawie nagród.
 \subsection{Agent uczący się}
+Jako algorytm uczący się zastosowano tabelaryczny Q-learning. Przestrzenie stanów i~akcji są dyskretne i~niewielkie (od 1050 do 7000 stanów, tabela~\ref{tab:maps}), a~środowisko jest w~pełni obserwowalne i~markowskie, dlatego tablica wartości mieści się w~pamięci, a~algorytm ma gwarancję zbieżności. Hiperparametry przedstawiono w~tabeli~\ref{tab:ql-params}.
 
-Należy opisać zastosowany algorytm RL lub DRL, jego parametry oraz sposób implementacji. W przypadku Q-tab należy opisać reprezentację tablicy wartości. W przypadku DRL należy opisać wejścia modelu, wyjścia modelu, architekturę oraz sposób uczenia.
+Tablica Q jest słownikiem, w~którym kluczem jest stan $(x, y, B, L)$, 
+a~wartością lista sześciu oszacowań $Q(s, a)$, po jednym dla każdej akcji.
+ Wpisy powstają przy pierwszej wizycie w~stanie i~są inicjalizowane zerami.
+  Ponieważ niemal każdy krok daje ujemną nagrodę, zerowa inicjalizacja jest optymistyczna: nieodwiedzone akcje wydają się
+   lepsze od już sprawdzonych, co dodatkowo zachęca agenta do eksploracji.
+    Wytrenowana tablica jest zapisywana do pliku pickle.
 
+Po każdym kroku $(s, a, r, s')$ wartość jest aktualizowana zgodnie z~regułą
+\begin{equation}
+ Q(s, a) \leftarrow Q(s, a) + \alpha \left[ r + \gamma \max_{a' \in \mathcal{A}(s')} Q(s', a') - Q(s, a) \right],
+\end{equation}
+gdzie $\mathcal{A}(s')$ to zbiór akcji skutecznych w~stanie $s'$.
+ Jeśli $s'$ jest stanem terminalnym (sukces lub awaria), 
+ cel aktualizacji jest równy samej nagrodzie $r$. 
+ Przy przekroczeniu limitu kroków człon $\gamma \max Q(s', a')$ 
+jest zachowany, ponieważ zakończenie epizodu wynika wtedy 
+z~limitu czasu, a~nie z~dynamiki środowiska.
+
+Agent wybiera akcje wyłącznie ze zbioru $\mathcal{A}(s)$ akcji
+ skutecznych w~danym stanie. Ten sam zbiór jest używany przy wyborze akcji
+  i~przy obliczaniu maksimum w~regule aktualizacji. Gdyby maksimum 
+  obejmowało akcje, których agent nigdy nie wykonuje,
+   ich zerowe wartości zawyżałyby cel aktualizacji. 
+   Zbiór akcji skutecznych jest wyznaczany z~samej obserwacji i~mapy, niezależnie od bieżącego stanu obiektu środowiska. 
+    W~konsekwencji kara $c_{\text{inv}}$ za akcję nieskuteczną
+     nie dotyczy agenta uczącego się, a~jedynie agenta losowego.
+
+
+Podczas uczenia agent stosuje strategię $\varepsilon$-zachłanną:
+ z~prawdopodobieństwem $\varepsilon$ wybiera losową akcję skuteczną,
+  w~przeciwnym razie akcję o~największej wartości $Q$
+   (remisy są rozstrzygane losowo).
+    Po każdym epizodzie $\varepsilon$ jest wygaszane wykładniczo:
+     $\varepsilon \leftarrow \max(\varepsilon_{\min}, \varepsilon \cdot d)$.
+      Mapa hard wymaga znacznie dłuższej eksploracji -- 
+       przy szybkim wygaszaniu agent nie odkrywa objazdu przez stację ładowania, dlatego dla niej
+       przyjęto wolniejsze wygaszanie i~większą liczbę epizodów.
+
+\begin{table}[h]
+\centering
+\caption{Hiperparametry agenta Q-learning}
+\label{tab:ql-params}
+\begin{tabular}{lcc}
+\toprule
+Parametr & easy, medium & hard \\
+\midrule
+współczynnik uczenia $\alpha$ & 0{,}1 & 0{,}1 \\
+współczynnik dyskontowania $\gamma$ & 0{,}99 & 0{,}99 \\
+$\varepsilon$ początkowe / minimalne & 1{,}0 / 0{,}05 & 1{,}0 / 0{,}05 \\
+współczynnik wygaszania $d$ & 0{,}999 & 0{,}9999 \\
+epizod, w~którym $\varepsilon$ osiąga minimum & ok.~3\,000 & ok.~30\,000 \\
+liczba epizodów uczenia & 20\,000 & 60\,000 \\
+inicjalizacja tablicy Q & 0 & 0 \\
+liczba powtórzeń (ziaren losowych) & 5 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\newpage
+Wartość $\gamma = 0{,}99$ jest bliska 1, ponieważ zadanie wymaga planowania w~dłuższym horyzoncie: korzyść z~objazdu do stacji ładowania pojawia się dopiero kilkanaście kroków później, przy dostarczeniu ładunku.
+
+
+Uczenie realizuje moduł \texttt{src/trening.py}.
+ Faza uczenia i~faza testowania są rozdzielone: co 500 epizodów uczenia wykonywany jest jeden epizod ewaluacyjny na osobnej instancji środowiska,
+  z~wyłączoną eksploracją ($\varepsilon = 0$) i~bez aktualizacji tablicy Q. 
+  Wyniki tych epizodów tworzą krzywe uczenia.
+   Ponieważ środowisko i~polityka zachłanna są deterministyczne,
+    jeden epizod ewaluacyjny w~pełni opisuje bieżącą politykę.
+     Każda konfiguracja jest uczona dla 5 ziaren losowych, które określają przebieg eksploracji.
+        Dla każdego ziarna zapisywane są krzywa uczenia (\texttt{curve\_seed\_N.json}) oraz wytrenowana tablica Q (\texttt{q\_seed\_N.pkl}),
+     a~zbiorcze wyniki ewaluacji trafiają do \texttt{e1\_summary.csv}.
 \section{Plan eksperymentów}
 
-Należy opisać eksperymenty zaplanowane w celu oceny działania agenta.
+Zaplanowano cztery eksperymenty.
+ W~każdym z~nich, poza E1, zmieniany jest jeden czynnik naraz,
+  a~pozostałe parametry odpowiadają konfiguracji bazowej
+   (tabele~\ref{tab:env-params} i~\ref{tab:ql-params}).
+    Eksperymenty E2--E4 są prowadzone na mapie hard, ponieważ tylko na niej 
+    zadanie wymaga zarówno planowania energii, jak i~omijania stref wiatru,
+     a~różnice między wariantami są najwyraźniejsze.
+     
 
 \begin{center}
 \begin{tabular}{p{0.24\textwidth}p{0.30\textwidth}p{0.30\textwidth}}
 \toprule
 Eksperyment & Co jest zmieniane? & Co jest mierzone? \\
 \midrule
-E1 & Do uzupełnienia & Do uzupełnienia \\
-E2 & Do uzupełnienia & Do uzupełnienia \\
-E3 & Do uzupełnienia & Do uzupełnienia \\
+E1: porównanie z~agentami bazowymi 
+& agent (losowy, heurystyka, Q-learning) i~mapa (easy, medium, hard) 
+& skuteczność, średni zwrot, długość epizodu, zużyta energia, liczba ładowań, krzywa uczenia \\
+E2: eksploracja i~horyzont 
+& współczynnik wygaszania $d \in \{0{,}999;$ $0{,}9995;$ $0{,}9998;$ $0{,}9999\}$ oraz $\gamma \in \{0{,}5;\ 0{,}9;\ 0{,}99\}$ 
+& skuteczność, zwrot końcowy, liczba epizodów do zbieżności, krzywa uczenia \\
+E3: trudność środowiska 
+& siła wiatru $\mu_{\text{wiatr}} \in \{1, 2, 3\}$ oraz pojemność baterii $B_{\max} \in \{34, 32, 31, 30\}$ 
+& skuteczność i~zwrot Q-learningu na tle obu heurystyk, liczba ładowań, wynik epizodu (sukces, awaria, limit kroków) \\
+E4: funkcja nagrody 
+& wariant nagrody: bez kary za krok, z~kształtowaniem potencjałowym, z~$R_{\text{timeout}} = R_{\text{fail}}$ 
+& liczba epizodów do zbieżności, długość trasy, zużyta energia, skuteczność \\
 \bottomrule
 \end{tabular}
 \end{center}
+Agent Q-learning jest uczony przez 20\,000 epizodów na mapach easy i~medium oraz 60\,000 epizodów na mapie hard.
+ Każda konfiguracja jest powtarzana dla 5 ziaren losowych,
+  które określają przebieg eksploracji; wyniki są podawane jako średnia i~odchylenie standardowe z~powtórzeń.
+   Środowisko oraz polityki zachłanne są deterministyczne, dlatego wytrenowaną politykę ocenia jeden epizod ewaluacyjny na ziarno, a~każdy z~agentów heurystycznych jeden epizod na mapę. 
+   Agent losowy jest oceniany na podstawie 200 epizodów.
 
-W tej sekcji należy wskazać:
+Parametry bazowe przedstawiono w~tabeli~\ref{tab:ql-params}. W~eksperymentach E2--E4 zmieniany jest wyłącznie parametr badany w~danym eksperymencie.
+\newline
+Metryki oceny:
 \begin{itemize}
-    \item liczbę epizodów uczenia,
-    \item liczbę powtórzeń eksperymentu albo uzasadnienie braku powtórzeń,
-    \item parametry uczenia,
-    \item metryki oceny,
-    \item warianty środowiska, map lub funkcji nagrody,
-    \item sposób porównania z agentem bazowym.
+    \item skuteczność -- odsetek epizodów zakończonych dostarczeniem ładunku,
+    \item średni zwrot -- suma nagród w~epizodzie,
+    \item długość epizodu -- liczba kroków,
+    \item zużyta energia -- suma kosztów $e$ w~udanych epizodach,
+    \item liczba ładowań -- liczba skutecznych akcji ładowania,
+    \item wynik epizodu -- odsetek sukcesów, awarii i~przekroczeń limitu kroków,
+    \item liczba epizodów do zbieżności -- epizod, od którego wszystkie kolejne ewaluacje kończą się sukcesem,
+    \item krzywa uczenia -- zwrot z~epizodów ewaluacyjnych w~funkcji liczby epizodów uczenia.
 \end{itemize}
-
+Wszyscy agenci są oceniani tą
+ samą funkcją ewaluacji, na tych samych mapach i~z~tymi samymi metrykami, przy czym agent uczący się -- wyłącznie przy wyłączonej eksploracji.
+ Wyniki agentów bazowych są nanoszone na krzywe uczenia jako poziome linie odniesienia, co pozwala określić,
+  po ilu epizodach agent uczący się przewyższa każdego z~nich. W~eksperymencie E3 agenci bazowi są oceniani na każdym wariancie środowiska osobno.
 \section{Wyniki}
 
-W tej sekcji należy przedstawić wyniki eksperymentów. Wyniki powinny być pokazane w postaci tabel, wykresów lub czytelnych zestawień.
+W~tej sekcji należy przedstawić wyniki eksperymentów. Wyniki powinny być pokazane w~postaci tabel, wykresów lub czytelnych zestawień.
 
 \begin{center}
 \begin{tabular}{p{0.28\textwidth}p{0.20\textwidth}p{0.20\textwidth}p{0.20\textwidth}}
@@ -218,12 +413,12 @@ Agent RL/DRL & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
     \caption{Przykładowy wykres procesu uczenia agenta.}
 \end{figure}
 
-\section{Analiza i wnioski}
+\section{Analiza i~wnioski}
 
-Należy zinterpretować wyniki. W tej części należy odpowiedzieć m.in. na pytania:
+Należy zinterpretować wyniki. W~tej części należy odpowiedzieć m.in. na pytania:
 \begin{itemize}
     \item Czy agent uczący się działa lepiej niż agent bazowy?
-    \item Jak zmieniało się zachowanie agenta w trakcie uczenia?
+    \item Jak zmieniało się zachowanie agenta w~trakcie uczenia?
     \item Które elementy środowiska były najtrudniejsze?
     \item Czy funkcja nagrody prowadziła do oczekiwanego zachowania?
     \item Czy wystąpiły przypadki niepożądanego zachowania agenta?
@@ -247,26 +442,26 @@ Należy również wskazać, jak odtworzyć eksperymenty oraz gdzie zapisywane s�
 
 \section{Wsparcie AI}
 
-W tej sekcji należy obowiązkowo opisać wykorzystanie narzędzi sztucznej inteligencji. Jeżeli student nie korzystał z takich narzędzi, należy wpisać jednoznaczną informację, że nie korzystano ze wsparcia AI.
+W~tej sekcji należy obowiązkowo opisać wykorzystanie narzędzi sztucznej inteligencji. Jeżeli student nie korzystał z~takich narzędzi, należy wpisać jednoznaczną informację, że nie korzystano ze wsparcia AI.
 
 \begin{center}
 \begin{tabular}{p{0.13\textwidth}p{0.19\textwidth}p{0.21\textwidth}p{0.27\textwidth}}
 \toprule
 Data & Narzędzie/model & Cel użycia & Transkrypt / link / zakres \\
 \midrule
-Do uzupełnienia & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
-Do uzupełnienia & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
+2026-12-03 & Claude Opus 5.5 & Stworzenie środowiska & \href{https://github.com/adriangrabias/Uczenie-ze-wzmocnieniem---Projekt/blob/main/transkrypcje/2026-12-03_claude-opus-5-5_srodowisko-drona.md}{Transkrypt rozmowy}  \\
+2026-12-18 & Claude Opus 5.5 & Korekta językowa raportu & \href{https://github.com/adriangrabias/Uczenie-ze-wzmocnieniem---Projekt/blob/main/transkrypcje/2026-12-18_claude-opus-5-5_korekta-raportu.md}{Transkrypt rozmowy} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Należy zapisać transkrypty rozmów z modelami AI wraz z datą oraz nazwą modelu. Jeżeli rozmowa odbywała się poza narzędziami programistycznymi, należy dodatkowo udostępnić całą rozmowę poprzez link, o ile użyte narzędzie umożliwia takie udostępnienie.
+Należy zapisać transkrypty rozmów z~modelami AI wraz z~datą oraz nazwą modelu. Jeżeli rozmowa odbywała się poza narzędziami programistycznymi, należy dodatkowo udostępnić całą rozmowę poprzez link, o~ile użyte narzędzie umożliwia takie udostępnienie.
 
 Student powinien także wyjaśnić, które elementy wygenerowane lub zasugerowane przez AI zostały samodzielnie sprawdzone, zmodyfikowane albo odrzucone.
 
 \section{Literatura}
 
-W tej sekcji należy wskazać wykorzystane źródła: książki, artykuły naukowe, dokumentację bibliotek, materiały wykładowe oraz inne źródła użyte podczas pracy nad projektem.
+W~tej sekcji należy wskazać wykorzystane źródła: książki, artykuły naukowe, dokumentację bibliotek, materiały wykładowe oraz inne źródła użyte podczas pracy nad projektem.
 
 \begin{thebibliography}{9}
 \bibitem{sutton_barto}

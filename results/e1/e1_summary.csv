@@ -1,0 +1,13 @@
+map,agent,mean_return,success_rate,fail_rate,timeout_rate,mean_steps,mean_energy_success,mean_charges
+easy,losowy,-203.23,0.01,0.9,0.09,37.555,18.0,0.0
+easy,heurystyka (ignoruje wiatr),89.0,1.0,0.0,0.0,9,12.0,0.0
+easy,heurystyka (zna wiatr),89.0,1.0,0.0,0.0,9,12.0,0.0
+easy,Q-learning,87.4,1.0,0.0,0.0,9.8,13.6,0.0
+medium,losowy,-175.185,0.0,1.0,0.0,25.8,0.0,0.12
+medium,heurystyka (ignoruje wiatr),75.0,1.0,0.0,0.0,14,25.0,1.0
+medium,heurystyka (zna wiatr),81.0,1.0,0.0,0.0,12,19.0,1.0
+medium,Q-learning,81.8,1.0,0.0,0.0,12,18.2,1.0
+hard,losowy,-263.005,0.0,1.0,0.0,57.97,0.0,0.075
+hard,heurystyka (ignoruje wiatr),-134.0,0.0,1.0,0.0,22,0.0,0.0
+hard,heurystyka (zna wiatr),61.0,1.0,0.0,0.0,27,39.0,1.0
+hard,Q-learning,60.4,1.0,0.0,0.0,27,39.6,1.0
